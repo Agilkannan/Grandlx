@@ -2,7 +2,7 @@
  * Diff Mode Engine
  * 
  * Compares scans between commits to show what changed.
- * Enables "codicense scan --diff HEAD~1" for PR reviews.
+ * Enables "grandlx scan --diff HEAD~1" for PR reviews.
  */
 
 // Types imported for documentation purposes
@@ -110,7 +110,7 @@ export class DiffEngine {
             previousVersion: prev.version,
             version: curr.version,
             impact: 'neutral',
-            description: `Version change: ${name} ${prev.version} → ${curr.version}`,
+            description: `Version change: ${name} ${prev.version} -> ${curr.version}`,
           });
         }
         
@@ -123,7 +123,7 @@ export class DiffEngine {
             previousLicense: prev.license,
             currentLicense: curr.license,
             impact,
-            description: `License changed: ${name} ${prev.license} → ${curr.license}`,
+            description: `License changed: ${name} ${prev.license} -> ${curr.license}`,
           });
         }
       }
@@ -154,7 +154,7 @@ export class DiffEngine {
             prev.dynamicSeverity?.level,
             curr.dynamicSeverity?.level
           ),
-          description: `Severity changed: ${curr.dependency.name} ${prev.dynamicSeverity?.level} → ${curr.dynamicSeverity?.level}`,
+          description: `Severity changed: ${curr.dependency.name} ${prev.dynamicSeverity?.level} -> ${curr.dynamicSeverity?.level}`,
         });
       }
     }
@@ -300,61 +300,61 @@ export class DiffEngine {
     const lines: string[] = [];
     
     if (!diff.hasChanges) {
-      lines.push('✅ No license-related changes detected');
+      lines.push('âœ… No license-related changes detected');
       return lines.join('\n');
     }
     
-    lines.push('📊 License Diff Summary');
+    lines.push('ðŸ“Š License Diff Summary');
     lines.push('');
     
     // Risk delta
-    const riskEmoji = diff.summary.riskDelta > 0 ? '📈' : 
-                      diff.summary.riskDelta < 0 ? '📉' : '➡️';
+    const riskEmoji = diff.summary.riskDelta > 0 ? 'ðŸ“ˆ' : 
+                      diff.summary.riskDelta < 0 ? 'ðŸ“‰' : 'âž¡ï¸';
     const riskSign = diff.summary.riskDelta > 0 ? '+' : '';
-    lines.push(`${riskEmoji} Risk Score: ${diff.summary.previousRiskScore} → ${diff.summary.currentRiskScore} (${riskSign}${diff.summary.riskDelta})`);
+    lines.push(`${riskEmoji} Risk Score: ${diff.summary.previousRiskScore} â†’ ${diff.summary.currentRiskScore} (${riskSign}${diff.summary.riskDelta})`);
     lines.push('');
     
     // Summary counts
     if (diff.summary.added > 0) {
-      lines.push(`➕ New dependencies: ${diff.summary.added}`);
+      lines.push(`âž• New dependencies: ${diff.summary.added}`);
     }
     if (diff.summary.removed > 0) {
-      lines.push(`➖ Removed dependencies: ${diff.summary.removed}`);
+      lines.push(`âž– Removed dependencies: ${diff.summary.removed}`);
     }
     if (diff.summary.licenseChanges > 0) {
-      lines.push(`🔄 License changes: ${diff.summary.licenseChanges}`);
+      lines.push(`ðŸ”„ License changes: ${diff.summary.licenseChanges}`);
     }
     if (diff.summary.severityChanges > 0) {
-      lines.push(`⚠️  Severity changes: ${diff.summary.severityChanges}`);
+      lines.push(`âš ï¸  Severity changes: ${diff.summary.severityChanges}`);
     }
     
     // New conflicts
     if (diff.newConflicts.length > 0) {
       lines.push('');
-      lines.push('🚨 New Conflicts:');
+      lines.push('ðŸš¨ New Conflicts:');
       for (const conflict of diff.newConflicts) {
         const severity = conflict.dynamicSeverity?.level || 'unknown';
-        lines.push(`  • ${conflict.dependency.name} (${conflict.dependency.license}) - ${severity.toUpperCase()}`);
+        lines.push(`  â€¢ ${conflict.dependency.name} (${conflict.dependency.license}) - ${severity.toUpperCase()}`);
       }
     }
     
     // Resolved conflicts
     if (diff.resolvedConflicts.length > 0) {
       lines.push('');
-      lines.push('✅ Resolved Conflicts:');
+      lines.push('âœ… Resolved Conflicts:');
       for (const conflict of diff.resolvedConflicts) {
-        lines.push(`  • ${conflict.dependency.name} - No longer flagged`);
+        lines.push(`  â€¢ ${conflict.dependency.name} - No longer flagged`);
       }
     }
     
     // Detailed changes
     if (diff.changes.length > 0) {
       lines.push('');
-      lines.push('📝 Detailed Changes:');
+      lines.push('ðŸ“ Detailed Changes:');
       
       for (const change of diff.changes) {
-        const impactIcon = change.impact === 'positive' ? '✅' :
-                          change.impact === 'negative' ? '⚠️' : '•';
+        const impactIcon = change.impact === 'positive' ? 'âœ…' :
+                          change.impact === 'negative' ? 'âš ï¸' : 'â€¢';
         lines.push(`  ${impactIcon} ${change.description}`);
       }
     }

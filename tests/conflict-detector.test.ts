@@ -105,7 +105,7 @@ describe('Conflict Detector (End-to-End)', () => {
     expect(conflict.dependency.name).toBe('some-gpl-lib');
     expect(conflict.dependency.license).toBe('GPL-3.0');
     expect(conflict.reason).toContain('GPL-3.0');
-    expect(conflict.contaminationPath).toContain('some-gpl-lib (GPL-3.0) ← CONFLICT');
+    expect(conflict.contaminationPath).toContain('some-gpl-lib (GPL-3.0) -> CONFLICT');
   });
 
   it('should provide fix suggestions for GPL conflicts', () => {

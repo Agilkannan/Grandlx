@@ -182,7 +182,7 @@ export class ILIScanner {
    * Check if deterministic mode is enabled
    */
   private isDeterministic(): boolean {
-    return process.env.CODICENSE_DETERMINISTIC === '1';
+    return process.env.GRANDLX_DETERMINISTIC === '1';
   }
 
   /**

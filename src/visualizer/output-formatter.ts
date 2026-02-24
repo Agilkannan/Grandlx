@@ -26,7 +26,7 @@ export class OutputFormatter {
    */
   static toMarkdown(result: ScanResult): string {
     const lines: string[] = [];
-    
+
     lines.push('# License Compliance Report');
     lines.push('');
     lines.push('## Project Context');
@@ -34,28 +34,28 @@ export class OutputFormatter {
     lines.push(`- **License**: ${result.projectContext.license}`);
     lines.push(`- **Distribution**: ${result.projectContext.distribution}`);
     lines.push('');
-    
+
     lines.push('## Summary');
     lines.push(`- **Total Dependencies**: ${result.summary.totalDependencies}`);
     lines.push(`- **Conflicts**: ${result.summary.conflicts}`);
     lines.push(`- **Risk Score**: ${result.summary.riskScore}/100`);
     lines.push('');
-    
+
     if (result.conflicts.length > 0) {
       lines.push('## License Conflicts');
       lines.push('');
       lines.push('| Package | Version | License | Severity | Reason |');
       lines.push('|---------|---------|---------|----------|--------|');
-      
+
       for (const conflict of result.conflicts) {
         lines.push(`| ${conflict.dependency.name} | ${conflict.dependency.version} | ${conflict.dependency.license} | ${conflict.severity} | ${conflict.reason} |`);
       }
       lines.push('');
     } else {
-      lines.push('✅ No license conflicts detected');
+      lines.push('No license conflicts detected');
       lines.push('');
     }
-    
+
     return lines.join('\n');
   }
 
@@ -64,10 +64,11 @@ export class OutputFormatter {
    */
   static toTable(result: ScanResult): string {
     const lines: string[] = [];
-    
-    lines.push('╔════════════════════════════════════════════════════════════╗');
-    lines.push('║         LICENSE COMPLIANCE SCAN RESULTS                    ║');
-    lines.push('╚════════════════════════════════════════════════════════════╝');
+
+    const divider = '='.repeat(60);
+    lines.push(divider);
+    lines.push('LICENSE COMPLIANCE SCAN RESULTS');
+    lines.push(divider);
     lines.push('');
     lines.push(`Intent:        ${result.projectContext.intent}`);
     lines.push(`License:       ${result.projectContext.license}`);
@@ -77,26 +78,26 @@ export class OutputFormatter {
     lines.push(`Conflicts:     ${result.summary.conflicts}`);
     lines.push(`Risk Score:    ${result.summary.riskScore}/100`);
     lines.push('');
-    
+
     if (result.conflicts.length > 0) {
       lines.push('CONFLICTS:');
-      lines.push('┌────────────────────────┬─────────┬──────────┬──────────┐');
-      lines.push('│ Package                │ Version │ License  │ Severity │');
-      lines.push('├────────────────────────┼─────────┼──────────┼──────────┤');
-      
+      lines.push('-'.repeat(60));
+      lines.push('Package                  Version  License  Severity');
+      lines.push('------------------------ ------- -------- --------');
+
       for (const conflict of result.conflicts) {
         const pkg = conflict.dependency.name.padEnd(22).substring(0, 22);
         const ver = conflict.dependency.version.padEnd(7).substring(0, 7);
         const lic = conflict.dependency.license.padEnd(8).substring(0, 8);
         const sev = conflict.severity.padEnd(8).substring(0, 8);
-        lines.push(`│ ${pkg} │ ${ver} │ ${lic} │ ${sev} │`);
+        lines.push(`${pkg} ${ver} ${lic} ${sev}`);
       }
-      
-      lines.push('└────────────────────────┴─────────┴──────────┴──────────┘');
+
+      lines.push('-'.repeat(60));
     } else {
-      lines.push('✅ No conflicts detected');
+      lines.push('No conflicts detected');
     }
-    
+
     lines.push('');
     return lines.join('\n');
   }
@@ -120,7 +121,7 @@ export class OutputFormatter {
       purl: `pkg:npm/${dep.name}@${dep.version}`
     }));
 
-    const deterministic = process.env.CODICENSE_DETERMINISTIC === '1';
+    const deterministic = process.env.GRANDLX_DETERMINISTIC === '1';
     const sbom = {
       bomFormat: 'CycloneDX',
       specVersion: '1.4',
@@ -129,8 +130,8 @@ export class OutputFormatter {
         timestamp: deterministic ? '2000-01-01T00:00:00.000Z' : new Date().toISOString(),
         tools: [
           {
-            vendor: 'Codicense',
-            name: 'codicense',
+            vendor: 'Grandlx',
+            name: 'Grandlx',
             version: '1.0.0'
           }
         ],
@@ -157,12 +158,12 @@ export class OutputFormatter {
    */
   static toGitHubSummary(result: ScanResult): string {
     const lines: string[] = [];
-    
+
     lines.push('## License Compliance Scan');
     lines.push('');
-    
+
     const status = result.conflicts.length === 0 ? 'PASS' : 'FAIL';
-    
+
     lines.push(`### ${status}`);
     lines.push('');
     lines.push('| Metric | Value |');
@@ -171,19 +172,19 @@ export class OutputFormatter {
     lines.push(`| License Conflicts | ${result.summary.conflicts} |`);
     lines.push(`| Risk Score | ${result.summary.riskScore}/100 |`);
     lines.push('');
-    
+
     if (result.conflicts.length > 0) {
       lines.push('### Conflicts Detected');
       lines.push('');
       lines.push('| Package | Version | License | Severity | Reason |');
       lines.push('|---------|---------|---------|----------|--------|');
-      
+
       for (const conflict of result.conflicts) {
         lines.push(`| ${conflict.dependency.name} | ${conflict.dependency.version} | ${conflict.dependency.license} | ${conflict.severity} | ${conflict.reason} |`);
       }
       lines.push('');
     }
-    
+
     return lines.join('\n');
   }
 }

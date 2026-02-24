@@ -19,23 +19,23 @@ A typical Express.js REST API with ~40 dependencies including authentication, da
 - TypeScript, Nodemon, type definitions
 
 ## Expected Scan Result
-✅ No conflicts (all permissive licenses)
+OK No conflicts (all permissive licenses)
 
-## Run Codicense
+## Run Grandlx
 ```bash
 cd examples/medium-web-app
 npm install  # generates package-lock.json
-codicense scan
+grandlx scan
 
 # Try different formats
-codicense scan --format markdown > report.md
-codicense scan --format table
-codicense scan --format sbom > sbom.json
+grandlx scan --format markdown > report.md
+grandlx scan --format table
+grandlx scan --format sbom > sbom.json
 ```
 
 ## Output
 ```
-🎯 Scan Results
+Scan Results
 
 Project Context:
   Intent: open-source
@@ -47,11 +47,12 @@ Summary:
   Conflicts: 0
   Risk Score: 0/100
 
-✅ No license conflicts detected
+No license conflicts detected
 ```
 
 ## Use Case
-Demonstrates scanning a real-world web application with typical production dependencies. Shows how Codicense handles:
+Demonstrates scanning a real-world web application with typical production dependencies. Shows how Grandlx handles:
 - Multiple transitive dependencies
 - Mixed license types (MIT, BSD, ISC)
 - Common authentication/security libraries
+

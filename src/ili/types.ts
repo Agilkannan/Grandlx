@@ -2,7 +2,7 @@
  * Intent-Aware License Intelligence (ILI) Engine
  * 
  * Understands developer intent before making severity decisions.
- * Core component of Codicense license analysis.
+ * Core component of Grandlx license analysis.
  */
 
 export type DeveloperIntent = 'open-source' | 'proprietary' | 'undecided';

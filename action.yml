@@ -1,6 +1,6 @@
-name: 'CODICENSE License Scan (Minimal Wrapper)'
-description: 'Runs codicense CLI in CI. Prefer calling the CLI directly.'
-author: 'CODICENSE Team'
+name: 'Grandlx License Scan (Minimal Wrapper)'
+description: 'Runs grandlx CLI in CI. Prefer calling the CLI directly.'
+author: 'Grandlx Team'
 
 branding:
   icon: 'shield'
@@ -25,9 +25,9 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - name: Run codicense
+    - name: Run grandlx
       shell: bash
       working-directory: ${{ inputs.path }}
       run: |
-        npx --yes codicense@1.0.0 ci --fail-on "${{ inputs.fail-on }}"
+        npx --yes grandlx@1.0.0 ci --fail-on "${{ inputs.fail-on }}"
 

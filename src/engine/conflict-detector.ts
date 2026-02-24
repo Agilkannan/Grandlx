@@ -178,7 +178,7 @@ export class ConflictDetector {
     for (let i = 0; i < node.path.length; i++) {
       const segment = node.path[i];
       if (i === node.path.length - 1) {
-        path.push(`${segment} (${node.license}) ← CONFLICT`);
+        path.push(`${segment} (${node.license}) -> CONFLICT`);
       } else if (i === 0) {
         path.push(`${segment} (${this.config.projectLicense})`);
       } else {
@@ -206,7 +206,7 @@ export class ConflictDetector {
             add: altResult.alternatives[0].package,
             compatibility: `Confidence ${Math.round(
               altResult.alternatives[0].confidenceScore * 100
-            )}% • Similarity ${Math.round(altResult.alternatives[0].similarityScore * 100)}%`,
+            )}% | Similarity ${Math.round(altResult.alternatives[0].similarityScore * 100)}%`,
           },
           automated: false,
           prAvailable: false,
@@ -286,7 +286,7 @@ export class ConflictDetector {
   }
 
   private isDeterministic(): boolean {
-    return process.env.CODICENSE_DETERMINISTIC === '1';
+    return process.env.GRANDLX_DETERMINISTIC === '1';
   }
 }
 

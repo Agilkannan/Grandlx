@@ -1,7 +1,8 @@
 {
   "name": "gpl-lib",
   "version": "3.0.0",
-  "description": "Stub GPL library to demonstrate Codicense conflict detection in proprietary SaaS intent.",
+  "description": "Stub GPL library to demonstrate grandlx conflict detection in proprietary SaaS intent.",
   "license": "GPL-3.0-or-later",
   "main": "index.js"
 }
+

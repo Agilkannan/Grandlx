@@ -1,6 +1,6 @@
 # Examples
 
-Ready-to-run projects demonstrating Codicense scanning across different scenarios.
+Ready-to-run projects demonstrating Grandlx scanning across different scenarios.
 
 ## Projects
 
@@ -14,7 +14,7 @@ A typical Express.js web application with ~30-50 dependencies. Demonstrates conf
 
 ### monorepo-workspace/
 
-A pnpm/yarn workspace with multiple packages. Shows how Codicense handles monorepos.
+A pnpm/yarn workspace with multiple packages. Shows how Grandlx handles monorepos.
 
 ### license-conflict-demo/
 
@@ -26,19 +26,19 @@ Navigate to any example directory:
 
 ```bash
 cd small-cli
-codicense init --auto
-codicense scan
-codicense explain <package-name>
-codicense fix <package-name> --with <alternative@version>
+grandlx init --auto
+grandlx scan
+grandlx explain <package-name>
+grandlx fix <package-name> --with <alternative@version>
 ```
 
 ## Output Formats
 
 ```bash
-codicense scan --json
-codicense scan --format markdown > report.md
-codicense scan --format table
-codicense scan --format sbom > sbom.json
+grandlx scan --json
+grandlx scan --format markdown > report.md
+grandlx scan --format table
+grandlx scan --format sbom > sbom.json
 ```
 
 ## Creating Your Own
@@ -46,5 +46,6 @@ codicense scan --format sbom > sbom.json
 Each example includes:
 - `package.json` with dependencies
 - Lockfile (`package-lock.json`, `yarn.lock`, or `pnpm-lock.yaml`)
-- `.codicense/config.json` (project intent)
+- `.grandlx/config.json` (project intent)
 - `README.md` (setup instructions)
+

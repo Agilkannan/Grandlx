@@ -1,7 +1,7 @@
 {
   "name": "example-small-cli",
   "version": "1.0.0",
-  "description": "Small CLI tool example for Codicense",
+  "description": "Small CLI tool example for grandlx",
   "main": "index.js",
   "license": "MIT",
   "dependencies": {
@@ -10,3 +10,4 @@
     "inquirer": "^8.2.5"
   }
 }
+

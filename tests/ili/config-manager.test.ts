@@ -1,7 +1,7 @@
 /**
  * Config Manager Tests
  * 
- * Tests for .codicense/config.json persistence and migration.
+ * Tests for .grandlx/config.json persistence and migration.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -16,7 +16,7 @@ describe('ConfigManager', () => {
   let manager: ConfigManager;
 
   beforeEach(() => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codicense-test-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'Grandlx-test-'));
     manager = new ConfigManager(tempDir);
   });
 
@@ -33,11 +33,11 @@ describe('ConfigManager', () => {
       expect(config.projectContext.intent).toBe('undecided');
     });
 
-    it('should save config to .codicense/config.json', () => {
+    it('should save config to .grandlx/config.json', () => {
       const config = manager.createDefault();
       manager.save(config);
 
-      const configPath = path.join(tempDir, '.codicense', 'config.json');
+      const configPath = path.join(tempDir, '.grandlx', 'config.json');
       expect(fs.existsSync(configPath)).toBe(true);
     });
 
@@ -86,7 +86,7 @@ describe('ConfigManager', () => {
         linkingModel: 'static',
       };
 
-      const configPath = path.join(tempDir, '.codicense', 'config.json');
+      const configPath = path.join(tempDir, '.grandlx', 'config.json');
       fs.mkdirSync(path.dirname(configPath), { recursive: true });
       fs.writeFileSync(configPath, JSON.stringify(oldConfig));
 
@@ -112,20 +112,20 @@ describe('ConfigManager', () => {
 
   describe('deterministic mode', () => {
     it('should enable deterministic mode from env', () => {
-      process.env.CODICENSE_DETERMINISTIC = '1';
+      process.env.GRANDLX_DETERMINISTIC = '1';
       const config = manager.createDefault();
       expect(config.createdAt).toBe('1970-01-01T00:00:00.000Z');
-      delete process.env.CODICENSE_DETERMINISTIC;
+      delete process.env.GRANDLX_DETERMINISTIC;
     });
 
     it('should respect deterministic timestamps', () => {
-      process.env.CODICENSE_DETERMINISTIC = '1';
+      process.env.GRANDLX_DETERMINISTIC = '1';
       const config = manager.createDefault();
       manager.save(config);
 
       const loaded = manager.load();
       expect(loaded?.lastUpdated).toBe('1970-01-01T00:00:00.000Z');
-      delete process.env.CODICENSE_DETERMINISTIC;
+      delete process.env.GRANDLX_DETERMINISTIC;
     });
   });
 
@@ -153,14 +153,14 @@ describe('ConfigManager', () => {
       const config = manager.createDefault();
       manager.save(config);
 
-      const configDir = path.join(tempDir, '.codicense');
+      const configDir = path.join(tempDir, '.grandlx');
       expect(fs.existsSync(configDir)).toBe(true);
     });
   });
 
   describe('edge cases', () => {
     it('should handle corrupted config', () => {
-      const configPath = path.join(tempDir, '.codicense', 'config.json');
+      const configPath = path.join(tempDir, '.grandlx', 'config.json');
       fs.mkdirSync(path.dirname(configPath), { recursive: true });
       fs.writeFileSync(configPath, '{ invalid json');
 

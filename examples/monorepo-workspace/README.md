@@ -24,21 +24,21 @@ monorepo-workspace/
 - date-fns
 
 ## Expected Scan Result
-✅ No conflicts (all MIT-licensed)
+OK No conflicts (all MIT-licensed)
 
-## Run Codicense
+## Run Grandlx
 ```bash
 cd examples/monorepo-workspace
 pnpm install  # generates pnpm-lock.yaml
-codicense scan
+grandlx scan
 
 # Export SBOM for entire monorepo
-codicense scan --format sbom > monorepo-sbom.json
+grandlx scan --format sbom > monorepo-sbom.json
 ```
 
 ## Output
 ```
-🎯 Scan Results
+Scan Results
 
 Project Context:
   Intent: open-source
@@ -50,7 +50,7 @@ Summary:
   Conflicts: 0
   Risk Score: 0/100
 
-✅ No license conflicts detected
+No license conflicts detected
 ```
 
 ## Use Case
@@ -59,3 +59,4 @@ Demonstrates:
 - Multi-package scanning
 - Shared dependencies across workspaces
 - SBOM generation for entire monorepo
+

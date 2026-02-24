@@ -13,7 +13,7 @@ If you discover a security vulnerability, please report it responsibly.
 
 **Do not** open a public GitHub issue. Instead:
 
-1. Visit [GitHub Security Advisories](https://github.com/codicense/codicense/security/advisories/new)
+1. Visit [GitHub Security Advisories](https://github.com/Agilkannan/Grandlx/security/advisories/new)
 2. Include:
    - Description of the vulnerability
    - Steps to reproduce
@@ -27,9 +27,9 @@ If you discover a security vulnerability, please report it responsibly.
 - Fix development: 1-2 weeks
 - Public disclosure: After fix release
 
-## Using Codicense Securely
+## Using Grandlx Securely
 
-1. **Keep updated**: Run `npm update codicense` regularly
+1. **Keep updated**: Run `npm update grandlx` regularly
 2. **Verify integrity**: Check npm package signatures
 3. **Review changes**: Inspect lockfile changes in pull requests
 4. **CI/CD integration**: Use `--fail-on critical` in production pipelines
@@ -39,7 +39,7 @@ If you discover a security vulnerability, please report it responsibly.
 
 ### Offline Operation
 
-CODICENSE is **100% offline**:
+Grandlx is **100% offline**:
 - No network calls during operation
 - No telemetry or data collection
 - Deterministic, reproducible results
@@ -73,5 +73,5 @@ We appreciate responsible disclosure. Security researchers who report valid vuln
 
 - Security issues: Use GitHub Security Advisories
 - General inquiries: GitHub Issues for non-security matters
-- GitHub: https://github.com/codicense/codicense
+- GitHub: https://github.com/Agilkannan/Grandlx
 

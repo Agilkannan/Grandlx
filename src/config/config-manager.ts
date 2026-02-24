@@ -1,13 +1,13 @@
 /**
- * Configuration manager for Codicense
- * Handles .codicense/config.json with schema validation and migration.
+ * Configuration manager for Grandlx
+ * Handles .grandlx/config.json with schema validation and migration.
  */
 
 import fs from 'fs';
 import path from 'path';
 import type { IntentConfig, ProjectContext, DeveloperIntent, DistributionModel, LinkingModel } from '../ili/types';
 
-const CONFIG_DIR = '.codicense';
+const CONFIG_DIR = '.grandlx';
 const CONFIG_FILE = 'config.json';
 const CURRENT_VERSION = '1.1';
 
@@ -175,7 +175,7 @@ export class ConfigManager {
    * Check if deterministic mode is enabled
    */
   private isDeterministic(): boolean {
-    return process.env.CODICENSE_DETERMINISTIC === '1';
+    return process.env.GRANDLX_DETERMINISTIC === '1';
   }
 
   /**

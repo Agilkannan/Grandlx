@@ -1,31 +1,31 @@
 # Command Reference
 
-## codicense init
+## grandlx init
 
 Create or update project configuration.
 
 ```bash
-codicense init                # Interactive mode
-codicense init --auto         # Auto-detect without prompts
-codicense init --strict       # Disable heuristics
+grandlx init                # Interactive mode
+grandlx init --auto         # Auto-detect without prompts
+grandlx init --strict       # Disable heuristics
 ```
 
-Creates `.codicense/config.json` with project context (license, intent, distribution model, linking model).
+Creates `.grandlx/config.json` with project context (license, intent, distribution model, linking model).
 
-## codicense scan
+## grandlx scan
 
 Analyze dependencies for license conflicts.
 
 ```bash
-codicense scan                        # Standard output
-codicense scan --json                 # JSON for tooling
-codicense scan --format markdown      # Markdown report
-codicense scan --format table         # Table view
-codicense scan --format sbom          # CycloneDX SBOM
-codicense scan --format summary       # GitHub Actions summary
-codicense scan --diff                 # Compare with previous scan
-codicense scan --hotspots             # Show risk contributors
-codicense scan --confidence           # Show license confidence
+grandlx scan                        # Standard output
+grandlx scan --json                 # JSON for tooling
+grandlx scan --format markdown      # Markdown report
+grandlx scan --format table         # Table view
+grandlx scan --format sbom          # CycloneDX SBOM
+grandlx scan --format summary       # GitHub Actions summary
+grandlx scan --diff                 # Compare with previous scan
+grandlx scan --hotspots             # Show risk contributors
+grandlx scan --confidence           # Show license confidence
 ```
 
 **Exit codes:**
@@ -33,14 +33,14 @@ codicense scan --confidence           # Show license confidence
 - `1` - Blocking conflicts found
 - `2` - Error
 
-## codicense explain
+## grandlx explain
 
 Show detailed explanation for a conflict or license.
 
 ```bash
-codicense explain <package-name>   # Explain by package
-codicense explain <conflict-id>    # Explain by conflict ID
-codicense explain <license>        # Explain license obligations
+grandlx explain <package-name>   # Explain by package
+grandlx explain <conflict-id>    # Explain by conflict ID
+grandlx explain <license>        # Explain license obligations
 ```
 
 Displays:
@@ -50,75 +50,76 @@ Displays:
 - Dependency path showing how risk entered the graph
 - Ranked fix options with effort and impact
 
-## codicense fix
+## grandlx fix
 
 Apply fixes for license conflicts.
 
 ```bash
-codicense fix <package> --with <alternative@version>              # Apply fix
-codicense fix <package> --with <alternative@version> --dry-run    # Preview
-codicense fix <package> --with <alternative@version> --pr         # Generate PR description
+grandlx fix <package> --with <alternative@version>              # Apply fix
+grandlx fix <package> --with <alternative@version> --dry-run    # Preview
+grandlx fix <package> --with <alternative@version> --pr         # Generate PR description
 ```
 
 **Requirements:**
 - The `--with` option is required
 - You specify the replacement package and version
-- Example: `codicense fix gpl-package --with mit-alternative@2.0.0`
+- Example: `grandlx fix gpl-package --with mit-alternative@2.0.0`
 
 **Workflow:**
-1. Run `codicense scan` to identify conflicts
-2. Run `codicense explain <package>` to understand the conflict
+1. Run `grandlx scan` to identify conflicts
+2. Run `grandlx explain <package>` to understand the conflict
 3. Identify a compatible alternative package
-4. Preview: `codicense fix <package> --with <alternative@version> --dry-run`
-5. Apply: `codicense fix <package> --with <alternative@version>`
+4. Preview: `grandlx fix <package> --with <alternative@version> --dry-run`
+5. Apply: `grandlx fix <package> --with <alternative@version>`
 6. Run `npm install` (or equivalent) to update lockfiles
 
-## codicense obligations
+## grandlx obligations
 
 Display license obligations in plain English.
 
 ```bash
-codicense obligations <license>
+grandlx obligations <license>
 ```
 
 Example:
 ```bash
-codicense obligations GPL-3.0
+grandlx obligations GPL-3.0
 ```
 
-## codicense badge
+## grandlx badge
 
 Generate compliance status badges.
 
 ```bash
-codicense badge                           # Markdown format (default)
-codicense badge --format html             # HTML badge
-codicense badge --format rst              # reStructuredText
-codicense badge --format url              # Badge URL only
-codicense badge --style flat-square       # Badge style
+grandlx badge                           # Markdown format (default)
+grandlx badge --format html             # HTML badge
+grandlx badge --format rst              # reStructuredText
+grandlx badge --format url              # Badge URL only
+grandlx badge --style flat-square       # Badge style
 ```
 
-## codicense trend
+## grandlx trend
 
 View local risk history.
 
 ```bash
-codicense trend                     # Show trends
-codicense trend --history           # Full history
-codicense trend --clear             # Clear history
+grandlx trend                     # Show trends
+grandlx trend --history           # Full history
+grandlx trend --clear             # Clear history
 ```
 
 Shows risk direction (improving, worsening, stable) based on local scan history.
 
-## codicense ci
+## grandlx ci
 
 Run scan in CI mode and fail based on severity levels.
 
 ```bash
-codicense ci                                # Default: fail on critical,high
-codicense ci --fail-on critical,high,medium # Custom fail levels
-codicense ci --fail-on none                 # Never fail (report only)
+grandlx ci                                # Default: fail on critical,high
+grandlx ci --fail-on critical,high,medium # Custom fail levels
+grandlx ci --fail-on none                 # Never fail (report only)
 ```
 
 Outputs JSON by default. No emojis or decorative output is used.
+
 

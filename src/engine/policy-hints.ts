@@ -202,7 +202,7 @@ export class PolicyHintsEngine {
         type: 'info',
         title: 'Intent Clarification',
         message: 'Your project intent is undecided. Clarifying whether you plan to be open-source or proprietary can significantly affect severity assessments.',
-        action: 'Run `codicense init` to set your project intent',
+        action: 'Run `grandlx init` to set your project intent',
       });
     }
     
@@ -247,7 +247,7 @@ export class PolicyHintsEngine {
    */
   private static getOverrideTip(context: ProjectContext): string {
     if (context.distributionModel === 'saas' && context.intent === 'proprietary') {
-      return 'Tip: If this is an internal tool only, severity would drop from HIGH → LOW for most copyleft licenses.';
+      return 'Tip: If this is an internal tool only, severity would drop from HIGH -> LOW for most copyleft licenses.';
     }
     
     if (context.intent === 'undecided') {
@@ -267,30 +267,30 @@ export class PolicyHintsEngine {
   static format(analysis: PolicyAnalysis): string {
     const lines: string[] = [];
     
-    lines.push(`🎯 Detected Project Type: ${analysis.detectedBehavior}`);
+    lines.push(`Detected Project Type: ${analysis.detectedBehavior}`);
     lines.push('');
     
     if (analysis.hints.length > 0) {
-      lines.push('💡 Policy Hints:');
+      lines.push('Policy Hints:');
       lines.push('');
       
       for (const hint of analysis.hints) {
-        const icon = hint.type === 'warning' ? '⚠️' :
-                     hint.type === 'suggestion' ? '💡' : 'ℹ️';
+        const icon = hint.type === 'warning' ? '[WARN]' :
+                     hint.type === 'suggestion' ? '[SUGGEST]' : '[INFO]';
         
         lines.push(`${icon} ${hint.title}`);
         lines.push(`   ${hint.message}`);
         if (hint.action) {
-          lines.push(`   → ${hint.action}`);
+          lines.push(`   -> ${hint.action}`);
         }
         lines.push('');
       }
     }
     
     if (analysis.recommendedPolicy.blockedLicenses.length > 0) {
-      lines.push('📋 Recommended Blocked Licenses:');
+      lines.push('Recommended Blocked Licenses:');
       for (const license of analysis.recommendedPolicy.blockedLicenses) {
-        lines.push(`   • ${license}`);
+        lines.push(`   - ${license}`);
       }
       lines.push(`   Reason: ${analysis.recommendedPolicy.reason}`);
     }

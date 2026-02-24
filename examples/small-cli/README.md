@@ -8,18 +8,18 @@ A minimal Node.js CLI application with common open-source dependencies.
 - `inquirer` - Interactive prompts (MIT)
 
 ## Expected Scan Result
-✅ No conflicts (all MIT-licensed)
+OK No conflicts (all MIT-licensed)
 
-## Run Codicense
+## Run Grandlx
 ```bash
 cd examples/small-cli
 npm install  # generates package-lock.json
-codicense scan
+grandlx scan
 ```
 
 ## Output
 ```
-🎯 Scan Results
+Scan Results
 
 Project Context:
   Intent: open-source
@@ -31,5 +31,6 @@ Summary:
   Conflicts: 0
   Risk Score: 0/100
 
-✅ No license conflicts detected
+No license conflicts detected
 ```
+

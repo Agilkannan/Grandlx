@@ -1,4 +1,4 @@
-# Contributing to Codicense
+# Contributing to Grandlx
 
 Thank you for your interest in contributing. This document outlines how to report issues, suggest improvements, and submit code.
 
@@ -8,7 +8,7 @@ Be respectful, professional, and inclusive. We are solving license compliance pr
 
 ## Reporting Issues
 
-1. Check [existing issues](https://github.com/codicense/codicense/issues) first
+1. Check [existing issues](https://github.com/Agilkannan/Grandlx/issues) first
 2. Create a new issue with:
    - Clear title and description
    - Steps to reproduce
@@ -27,8 +27,8 @@ Be respectful, professional, and inclusive. We are solving license compliance pr
 ### Setup
 
 ```bash
-git clone https://github.com/codicense/codicense.git
-cd codicense
+git clone https://github.com/Agilkannan/Grandlx.git
+cd Grandlx
 npm install
 ```
 
@@ -68,22 +68,22 @@ Example: `feat: add support for pnpm workspaces`
 ## Project Structure
 
 ```
-codicense/
-├── src/
-│   ├── cli.ts                   # CLI entry point
-│   ├── cli-ili.ts               # Command implementations
-│   ├── types.ts                 # TypeScript interfaces
-│   ├── license-db.ts            # SPDX license database
-│   ├── config/                  # Configuration management
-│   ├── engine/                  # Core scanning engines
-│   ├── ili/                     # Intent-aware logic
-│   ├── parsers/                 # Language-specific parsers
-│   ├── fix/                     # Fix generators
-│   └── visualizer/              # Output formatters
-├── tests/                       # Vitest test suites
-├── docs/                        # Documentation
-├── examples/                    # Example projects
-└── package.json
+Grandlx/
+|-- src/
+|   |-- cli.ts                   # CLI entry point
+|   |-- cli-ili.ts               # Command implementations
+|   |-- types.ts                 # TypeScript interfaces
+|   |-- license-db.ts            # SPDX license database
+|   |-- config/                  # Configuration management
+|   |-- engine/                  # Core scanning engines
+|   |-- ili/                     # Intent-aware logic
+|   |-- parsers/                 # Language-specific parsers
+|   |-- fix/                     # Fix generators
+|   `-- visualizer/              # Output formatters
+|-- tests/                       # Vitest test suites
+|-- docs/                        # Documentation
+|-- examples/                    # Example projects
+`-- package.json
 ```
 
 ### Building and Testing
@@ -173,5 +173,5 @@ Contributions are licensed under Apache-2.0. By contributing, you agree to this 
 
 ## Questions?
 
-Open a [Discussion](https://github.com/codicense/codicense/discussions) or email the maintainers.
+Open a [Discussion](https://github.com/Agilkannan/Grandlx/discussions) or email the maintainers.
 

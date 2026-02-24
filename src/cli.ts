@@ -9,7 +9,7 @@ import { LockfileParser } from "./parsers/lockfile-parser";
 const program = new Command();
 
 program
-  .name("codicense")
+  .name("grandlx")
   .description("Offline CLI to analyze dependency license data and explain risk and impact")
   .version("1.0.0")
   .option("--json", "Output machine-readable JSON")

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import type { ProjectContext, DeveloperIntent, DistributionModel, LinkingModel, IntentConfig } from './types';
 
-const CONFIG_DIR = '.codicense';
+const CONFIG_DIR = '.grandlx';
 const CONFIG_FILE = 'config.json';
 
 export class IntentDetector {

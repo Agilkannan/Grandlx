@@ -15,7 +15,7 @@ describe('ILI Integration Tests', () => {
   let tempDir: string;
 
   beforeEach(() => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codicense-ili-test-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'Grandlx-ili-test-'));
   });
 
   afterEach(() => {
@@ -337,7 +337,7 @@ describe('ILI Integration Tests', () => {
 
     it('should migrate v1.0 config to v1.1', async () => {
       // Create old v1.0 config structure
-      const configDir = path.join(tempDir, '.codicense');
+      const configDir = path.join(tempDir, '.grandlx');
       fs.mkdirSync(configDir, { recursive: true });
       
       const oldConfig = {
@@ -363,7 +363,7 @@ describe('ILI Integration Tests', () => {
 
   describe('Deterministic Mode', () => {
     it('should produce identical results in deterministic mode', async () => {
-      process.env.CODICENSE_DETERMINISTIC = '1';
+      process.env.GRANDLX_DETERMINISTIC = '1';
 
       const licensePath = path.join(tempDir, 'LICENSE');
       fs.writeFileSync(licensePath, 'MIT License');
@@ -396,11 +396,11 @@ describe('ILI Integration Tests', () => {
       expect(result1.timestamp).toBe(result2.timestamp);
       expect(result1.riskScore).toBe(result2.riskScore);
 
-      delete process.env.CODICENSE_DETERMINISTIC;
+      delete process.env.GRANDLX_DETERMINISTIC;
     });
 
     it('should use deterministic IDs', async () => {
-      process.env.CODICENSE_DETERMINISTIC = '1';
+      process.env.GRANDLX_DETERMINISTIC = '1';
 
       const scanner = new ILIScanner(tempDir);
       const context = await scanner.loadContext();
@@ -420,7 +420,7 @@ describe('ILI Integration Tests', () => {
       expect(result.scanId).toBe('deterministic-scan-id');
       expect(result.timestamp).toBe('2000-01-01T00:00:00.000Z');
 
-      delete process.env.CODICENSE_DETERMINISTIC;
+      delete process.env.GRANDLX_DETERMINISTIC;
     });
   });
 

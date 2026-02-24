@@ -1,11 +1,11 @@
 {
-  "name": "codicense",
+  "name": "grandlx",
   "version": "1.0.0",
   "description": "An offline CLI that analyzes dependency license data and explains risk and impact.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "codicense": "dist/cli.js"
+    "grandlx": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -40,16 +40,16 @@
     "license-compliance",
     "oss-compliance"
   ],
-  "author": "CODICENSE Team",
+  "author": "Grandlx Team",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codicense/codicense.git"
+    "url": "git+https://github.com/Agilkannan/Grandlx.git"
   },
   "bugs": {
-    "url": "https://github.com/codicense/codicense/issues"
+    "url": "https://github.com/Agilkannan/Grandlx/issues"
   },
-  "homepage": "https://github.com/codicense/codicense",
+  "homepage": "https://github.com/Agilkannan/Grandlx",
   "engines": {
     "node": ">=18.0.0"
   },

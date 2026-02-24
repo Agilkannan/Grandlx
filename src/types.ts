@@ -1,5 +1,5 @@
 /**
- * Core type definitions for CODICENSE license conflict engine
+ * Core type definitions for Grandlx license conflict engine
  */
 
 export type LicenseCategory = 'permissive' | 'weak-copyleft' | 'strong-copyleft' | 'proprietary';

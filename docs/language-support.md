@@ -1,6 +1,6 @@
 # Language and Ecosystem Support
 
-Codicense scans JavaScript/TypeScript projects.
+Grandlx scans JavaScript/TypeScript projects.
 
 ## JavaScript/TypeScript
 
@@ -25,5 +25,6 @@ my-monorepo/
 
 ## License Detection
 
-Codicense determines licenses from lockfiles and package metadata in the repository. If a license cannot be determined, it is marked as `UNKNOWN`.
+Grandlx determines licenses from lockfiles and package metadata in the repository. If a license cannot be determined, it is marked as `UNKNOWN`.
+
 

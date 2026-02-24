@@ -19,7 +19,7 @@ export interface BadgeResult {
 }
 
 /**
- * Badge Generator for Codicense scan results
+ * Badge Generator for Grandlx scan results
  */
 export class BadgeGenerator {
   /**
@@ -124,13 +124,13 @@ export class BadgeGenerator {
   }
   
   /**
-   * Generate "Scanned by Codicense" badge
+  * Generate "Scanned by Grandlx" badge
    */
   static generateScanBadge(
     options: BadgeOptions = { format: 'markdown' }
   ): BadgeResult {
     const label = 'license scan';
-    const value = 'codicense';
+    const value = 'Grandlx';
     const color = 'blue';
     const style = options.style || 'flat';
     
@@ -139,16 +139,16 @@ export class BadgeGenerator {
     let badge: string;
     switch (options.format) {
       case 'html':
-        badge = `<img alt="License scan by Codicense" src="${url}">`;
+        badge = `<img alt="License scan by Grandlx" src="${url}">`;
         break;
       case 'rst':
-        badge = `.. image:: ${url}\n   :alt: License scan by Codicense`;
+        badge = `.. image:: ${url}\n   :alt: License scan by Grandlx`;
         break;
       case 'url':
         badge = url;
         break;
       default:
-        badge = `![license scan: codicense](${url})`;
+        badge = `![license scan: Grandlx](${url})`;
     }
     
     return { badge, url, risk: value, color };
@@ -194,7 +194,7 @@ export class BadgeGenerator {
     lines.push('');
     lines.push(badges.join(' '));
     lines.push('');
-    lines.push('*Scanned by [Codicense](https://github.com/codicense/codicense)*');
+    lines.push('*Scanned by [Grandlx](https://github.com/Agilkannan/Grandlx)*');
     
     return lines.join('\n');
   }
@@ -210,7 +210,7 @@ export class BadgeGenerator {
     const result = this.generate(riskScore, conflictCount, { format });
     
     const lines: string[] = [];
-    lines.push('📛 Badge Generated');
+    lines.push('Badge Generated');
     lines.push('');
     lines.push(`Risk Level: ${result.risk}`);
     lines.push('');

@@ -1,20 +1,20 @@
 /**
- * Codicenseignore Handler
+ * Grandlxignore Handler
  * 
- * Handles .codicenseignore file for excluding paths from scanning.
+ * Handles .grandlxignore file for excluding paths from scanning.
  * Auto-generates sensible defaults on first run.
  */
 
 import fs from 'fs';
 import path from 'path';
 
-const IGNORE_FILE = '.codicenseignore';
+const IGNORE_FILE = '.grandlxignore';
 
 /**
  * Default ignore patterns for common directories that shouldn't be scanned
  */
 const DEFAULT_IGNORE_PATTERNS = [
-  '# Codicense Ignore File',
+  '# Grandlx Ignore File',
   '# Patterns in this file will be excluded from license scanning',
   '',
   '# Test fixtures',
@@ -61,7 +61,7 @@ export interface IgnoreConfig {
 }
 
 /**
- * Codicenseignore handler
+ * Grandlxignore handler
  */
 export class IgnoreHandler {
   private ignorePath: string;

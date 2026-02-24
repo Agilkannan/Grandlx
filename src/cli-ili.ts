@@ -34,21 +34,21 @@ import { causalImpactEngine } from './engine/causal-impact-engine.js';
 import { licenseFixEngine } from './licensefix/index.js';
 
 /**
- * codicense init - Interactive intent detection
+ * grandlx init - Interactive intent detection
  */
 export function createInitCommand(_colorEnabled: boolean, _silentMode: boolean): Command {
   return new Command('init')
-    .description('Initialize CODICENSE with intent-aware configuration')
+    .description('Initialize Grandlx with intent-aware configuration')
     .option('--auto', 'Auto-detect intent without prompting')
     .option('--strict', 'Enable strict mode (no heuristics)')
     .action(async (options) => {
       const projectPath = process.cwd();
       const scanner = new ILIScanner(projectPath);
 
-      // Create default .codicenseignore if it doesn't exist
+      // Create default .grandlxignore if it doesn't exist
       if (!IgnoreHandler.exists(projectPath)) {
         IgnoreHandler.createDefault(projectPath);
-        console.log(chalk.dim('Created .codicenseignore with default patterns'));
+        console.log(chalk.dim('Created .grandlxignore with default patterns'));
       }
 
       if (options.auto) {
@@ -56,7 +56,7 @@ export function createInitCommand(_colorEnabled: boolean, _silentMode: boolean):
         const context = await scanner.loadContext(projectPath);
         
         // Show detected intent and offer override
-        console.log(chalk.cyan('\n🎯 Auto-detected Configuration\n'));
+        console.log(chalk.cyan('\nAuto-detected Configuration\n'));
         const policyAnalysis = PolicyHintsEngine.analyze(context);
         console.log(PolicyHintsEngine.generateIntentOverride(context));
         
@@ -74,7 +74,7 @@ export function createInitCommand(_colorEnabled: boolean, _silentMode: boolean):
       }
 
       // Interactive mode
-      console.log(chalk.cyan('\n🎯 CODICENSE Intent-Aware Setup\n'));
+      console.log(chalk.cyan('\nGrandlx Intent-Aware Setup\n'));
       
       const rl = readline.createInterface({
         input: process.stdin,
@@ -165,7 +165,7 @@ export function createInitCommand(_colorEnabled: boolean, _silentMode: boolean):
 
         await scanner.saveContext(context);
 
-          console.log(chalk.green('\nConfiguration saved to .codicense/config.json'));
+          console.log(chalk.green('\nConfiguration saved to .grandlx/config.json'));
         
         // Show policy hints based on selections
         const policyAnalysis = PolicyHintsEngine.analyze(context);
@@ -174,7 +174,7 @@ export function createInitCommand(_colorEnabled: boolean, _silentMode: boolean):
           console.log(PolicyHintsEngine.format(policyAnalysis));
         }
         
-          console.log(chalk.dim('\nRun `codicense scan` to analyze your dependencies'));
+          console.log(chalk.dim('\nRun `grandlx scan` to analyze your dependencies'));
 
       } catch (error) {
         rl.close();
@@ -184,7 +184,7 @@ export function createInitCommand(_colorEnabled: boolean, _silentMode: boolean):
 }
 
 /**
- * codicense scan - ILI-powered scanning with all features
+ * grandlx scan - ILI-powered scanning with all features
  */
 export function createScanCommand(colorEnabled: boolean, silentMode: boolean): Command {
   return new Command('scan')
@@ -407,7 +407,7 @@ export function createScanCommand(colorEnabled: boolean, silentMode: boolean): C
 }
 
 /**
- * codicense explain - Deep-dive into conflict with obligations
+ * grandlx explain - Deep-dive into conflict with obligations
  */
 export function createExplainCommand(colorEnabled: boolean): Command {
   return new Command('explain')
@@ -438,8 +438,8 @@ export function createExplainCommand(colorEnabled: boolean): Command {
         c.id === target || c.dependency.name === target
       );
       if (!conflict) {
-        console.log(chalk.red(`❌ Conflict ${target} not found`));
-        console.log(chalk.dim('\nTip: You can also explain licenses directly: codicense explain GPL-3.0'));
+        console.log(chalk.red(`Ã¢ÂÅ’ Conflict ${target} not found`));
+        console.log(chalk.dim('\nTip: You can also explain licenses directly: grandlx explain GPL-3.0'));
         process.exit(1);
       }
 
@@ -491,7 +491,7 @@ export function createExplainCommand(colorEnabled: boolean): Command {
 }
 
 /**
- * codicense fix - Generate fixes with upgrade awareness
+ * grandlx fix - Generate fixes with upgrade awareness
  */
 export function createFixCommand(_colorEnabled: boolean): Command {
   return new Command('fix')
@@ -529,7 +529,7 @@ export function createFixCommand(_colorEnabled: boolean): Command {
           );
           
           if (upgradeCheck.hasUpgrade && upgradeCheck.upgrade) {
-            console.log(chalk.green('\n✅ Upgrade Available!\n'));
+            console.log(chalk.green('\nÃ¢Å“â€¦ Upgrade Available!\n'));
             console.log(UpgradeEngine.formatUpgrade(upgradeCheck.upgrade));
             console.log(chalk.dim('\nRun the suggested command to apply the upgrade.'));
             continue;
@@ -554,14 +554,14 @@ export function createFixCommand(_colorEnabled: boolean): Command {
           if (!newPackage) {
             console.log(chalk.red(`\nReplacement package required for "${conflict.dependency.name}".`));
             console.log(chalk.yellow('\nUsage:'));
-            console.log(chalk.yellow('  codicense fix ' + conflict.dependency.name + ' --with <package@version>'));
+            console.log(chalk.yellow('  grandlx fix ' + conflict.dependency.name + ' --with <package@version>'));
             console.log(chalk.yellow('\nOptions:'));
             console.log(chalk.yellow('  --with <pkg@ver>  Specify replacement package (required)'));
             console.log(chalk.yellow('  --upgrade         Check for version upgrade that fixes license'));
             console.log(chalk.yellow('  --dry-run         Preview changes without applying'));
             console.log(chalk.yellow('  --pr              Generate pull request description'));
             console.log(chalk.dim('\nExample:'));
-            console.log(chalk.dim('  codicense fix ' + conflict.dependency.name + ' --with alternative-package@1.0.0'));
+            console.log(chalk.dim('  grandlx fix ' + conflict.dependency.name + ' --with alternative-package@1.0.0'));
             continue;
           }
 
@@ -573,11 +573,11 @@ export function createFixCommand(_colorEnabled: boolean): Command {
           );
 
           if (options.dryRun) {
-            console.log(chalk.cyan(`\n🔧 Fix for ${conflict.id}:\n`));
+            console.log(chalk.cyan(`\nÃ°Å¸â€Â§ Fix for ${conflict.id}:\n`));
             console.log(patch.diff);
           } else if (options.pr) {
             const prContent = PRGenerator.generatePR(bestFix, patch, conflict.id);
-            console.log(chalk.green('\n✅ PR content generated:\n'));
+            console.log(chalk.green('\nÃ¢Å“â€¦ PR content generated:\n'));
             console.log(prContent.prBody);
             console.log(chalk.dim('\nBranch:'), prContent.branchName);
           } else {
@@ -599,7 +599,7 @@ export function createFixCommand(_colorEnabled: boolean): Command {
 
             if (applied) {
               fs.writeFileSync(pkgJsonPath, JSON.stringify(pkg, null, 2));
-              console.log(chalk.green(`\n✅ Applied replacement: ${conflict.dependency.name} → ${newPackage}`));
+              console.log(chalk.green(`\nÃ¢Å“â€¦ Applied replacement: ${conflict.dependency.name} Ã¢â€ â€™ ${newPackage}`));
               console.log(chalk.yellow('Run `npm install` to update lockfiles.'));
             } else {
               console.log(chalk.red(`No dependency entry found for ${conflict.dependency.name} in package.json`));
@@ -611,7 +611,7 @@ export function createFixCommand(_colorEnabled: boolean): Command {
 }
 
 /**
- * codicense badge - Generate README badges
+ * grandlx badge - Generate README badges
  */
 export function createBadgeCommand(): Command {
   return new Command('badge')
@@ -647,7 +647,7 @@ export function createBadgeCommand(): Command {
 }
 
 /**
- * codicense trend - Show scan history and trends
+ * grandlx trend - Show scan history and trends
  */
 export function createTrendCommand(): Command {
   return new Command('trend')
@@ -660,7 +660,7 @@ export function createTrendCommand(): Command {
       
       if (options.clear) {
         history.clear();
-        console.log(chalk.green('✅ Scan history cleared'));
+        console.log(chalk.green('Ã¢Å“â€¦ Scan history cleared'));
         return;
       }
       
@@ -678,7 +678,7 @@ export function createTrendCommand(): Command {
 }
 
 /**
- * codicense obligations - Show license obligations
+ * grandlx obligations - Show license obligations
  */
 export function createObligationsCommand(): Command {
   return new Command('obligations')
@@ -743,7 +743,7 @@ function displayILIResult(result: ILIScanResult, _colorEnabled: boolean, showCon
         console.log(chalk.green(`   Recommended: ${alt.package} (${alt.license})`));
         console.log(
           chalk.dim(
-            `   Confidence: ${confLabel} (${Math.round(alt.confidenceScore * 100)}%) • Similarity: ${simLabel} (${Math.round(alt.similarityScore * 100)}%)`
+            `   Confidence: ${confLabel} (${Math.round(alt.confidenceScore * 100)}%) Ã¢â‚¬Â¢ Similarity: ${simLabel} (${Math.round(alt.similarityScore * 100)}%)`
           )
         );
         console.log(chalk.dim(`   Why: ${alt.rationale}`));
@@ -762,7 +762,7 @@ function displayILIResult(result: ILIScanResult, _colorEnabled: boolean, showCon
         console.log(chalk.bold('   Fix options (ranked):'));
         conflict.fixSuggestions.forEach((fix, idx) => {
           const effortLabel = formatEffort(fix.effort);
-          const tradeoff = fix.tradeoffs && fix.tradeoffs.length > 0 ? ` • ${fix.tradeoffs[0]}` : '';
+          const tradeoff = fix.tradeoffs && fix.tradeoffs.length > 0 ? ` Ã¢â‚¬Â¢ ${fix.tradeoffs[0]}` : '';
           console.log(`   ${idx + 1}. ${fix.description} ${effortLabel}${tradeoff}`);
         });
       }
@@ -775,15 +775,15 @@ function displayILIResult(result: ILIScanResult, _colorEnabled: boolean, showCon
       console.log(chalk.bold('Causal impact (top 3):'));
       causalImpacts.slice(0, 3).forEach((impact, idx) => {
         console.log(
-          `   ${idx + 1}. ${impact.packageName} — removes ${impact.riskContribution}% of current risk; conflicts cleared: ${impact.conflictsRemoved}`
+          `   ${idx + 1}. ${impact.packageName} Ã¢â‚¬â€ removes ${impact.riskContribution}% of current risk; conflicts cleared: ${impact.conflictsRemoved}`
         );
       });
       console.log();
     }
 
-        console.log(chalk.dim(`\nRun \`codicense explain <id|package>\` for details`));
-      console.log(chalk.dim(`Run \`codicense fix <id|package> --dry-run\` to preview fixes`));
-      console.log(chalk.dim(`Run \`codicense scan --hotspots\` to see risk contributors`));
+        console.log(chalk.dim(`\nRun \`grandlx explain <id|package>\` for details`));
+      console.log(chalk.dim(`Run \`grandlx fix <id|package> --dry-run\` to preview fixes`));
+      console.log(chalk.dim(`Run \`grandlx scan --hotspots\` to see risk contributors`));
   } else {
     console.log(chalk.green('No license conflicts detected'));
   }
@@ -801,7 +801,7 @@ function formatConflictPath(conflict: EnhancedConflict): string {
       const marker = isEntry ? ' \u2190 ENTRY POINT' : '';
       return `${name} (${license})${marker}`;
     })
-    .join(' → ');
+    .join(' Ã¢â€ â€™ ');
 }
 
 function formatLevel(score: number): string {

@@ -1,28 +1,28 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { CodicenseError, ErrorCodes, ErrorFormatter, createError } from '../src/errors';
+import { GrandlxError, ErrorCodes, ErrorFormatter, createError } from '../src/errors';
 
 describe('Error Engineering', () => {
-  describe('CodicenseError', () => {
+  describe('GrandlxError', () => {
     it('should create error with code and default message', () => {
-      const error = new CodicenseError(ErrorCodes.LOCKFILE_NOT_FOUND);
+      const error = new GrandlxError(ErrorCodes.LOCKFILE_NOT_FOUND);
       
-      expect(error.code).toBe('CODICENSE_ERR_100');
+      expect(error.code).toBe('GRANDLX_ERR_100');
       expect(error.message).toBe('No lockfile found in the project');
       expect(error.recommendation).toContain('npm install');
     });
 
     it('should allow custom message override', () => {
-      const error = new CodicenseError(
+      const error = new GrandlxError(
         ErrorCodes.LOCKFILE_NOT_FOUND,
         'Custom message for testing'
       );
       
-      expect(error.code).toBe('CODICENSE_ERR_100');
+      expect(error.code).toBe('GRANDLX_ERR_100');
       expect(error.message).toBe('Custom message for testing');
     });
 
     it('should include context when provided', () => {
-      const error = new CodicenseError(
+      const error = new GrandlxError(
         ErrorCodes.LOCKFILE_PARSE_FAILED,
         undefined,
         { context: { file: 'package-lock.json', line: 42 } }
@@ -32,7 +32,7 @@ describe('Error Engineering', () => {
     });
 
     it('should include rule traceability', () => {
-      const error = new CodicenseError(
+      const error = new GrandlxError(
         ErrorCodes.COMPAT_CONFLICT_DETECTED,
         undefined,
         { 
@@ -46,17 +46,17 @@ describe('Error Engineering', () => {
     });
 
     it('should format error for console output', () => {
-      const error = new CodicenseError(ErrorCodes.CONFIG_NOT_FOUND);
+      const error = new GrandlxError(ErrorCodes.CONFIG_NOT_FOUND);
       const formatted = error.format({ color: false });
       
-      expect(formatted).toContain('[CODICENSE_ERR_200]');
-      expect(formatted).toContain('No CODICENSE configuration found');
+      expect(formatted).toContain('[GRANDLX_ERR_200]');
+      expect(formatted).toContain('No Grandlx configuration found');
       expect(formatted).toContain('Try:');
-      expect(formatted).toContain('codicense init');
+      expect(formatted).toContain('grandlx init');
     });
 
     it('should convert to JSON correctly', () => {
-      const error = new CodicenseError(
+      const error = new GrandlxError(
         ErrorCodes.LICENSE_UNKNOWN,
         undefined,
         { context: { license: 'CUSTOM-1.0' } }
@@ -64,7 +64,7 @@ describe('Error Engineering', () => {
       
       const json = error.toJSON();
       
-      expect(json.code).toBe('CODICENSE_ERR_300');
+      expect(json.code).toBe('GRANDLX_ERR_300');
       expect(json.message).toContain('unknown');
       expect(json.recommendation).toBeDefined();
       expect(json.context).toEqual({ license: 'CUSTOM-1.0' });
@@ -72,7 +72,7 @@ describe('Error Engineering', () => {
 
     it('should preserve cause error', () => {
       const cause = new Error('Original error');
-      const error = new CodicenseError(
+      const error = new GrandlxError(
         ErrorCodes.INTERNAL_ERROR,
         undefined,
         { cause }
@@ -89,11 +89,11 @@ describe('Error Engineering', () => {
       formatter = new ErrorFormatter({ color: false, verbose: false });
     });
 
-    it('should format CodicenseError', () => {
-      const error = new CodicenseError(ErrorCodes.SCAN_TIMEOUT);
+    it('should format GrandlxError', () => {
+      const error = new GrandlxError(ErrorCodes.SCAN_TIMEOUT);
       const output = formatter.format(error);
       
-      expect(output).toContain('[CODICENSE_ERR_403]');
+      expect(output).toContain('[GRANDLX_ERR_403]');
       expect(output).toContain('timed out');
     });
 
@@ -101,14 +101,14 @@ describe('Error Engineering', () => {
       const error = new Error('Something went wrong');
       const output = formatter.format(error);
       
-      expect(output).toContain('[CODICENSE_ERR_900]');
+      expect(output).toContain('[GRANDLX_ERR_900]');
       expect(output).toContain('Something went wrong');
     });
 
     it('should format unknown values', () => {
       const output = formatter.format('string error');
       
-      expect(output).toContain('[CODICENSE_ERR_999]');
+      expect(output).toContain('[GRANDLX_ERR_999]');
       expect(output).toContain('string error');
     });
 
@@ -122,11 +122,11 @@ describe('Error Engineering', () => {
   });
 
   describe('createError helper', () => {
-    it('should create CodicenseError instance', () => {
+    it('should create GrandlxError instance', () => {
       const error = createError(ErrorCodes.FIX_GITHUB_AUTH_MISSING);
       
-      expect(error).toBeInstanceOf(CodicenseError);
-      expect(error.code).toBe('CODICENSE_ERR_502');
+      expect(error).toBeInstanceOf(GrandlxError);
+      expect(error.code).toBe('GRANDLX_ERR_502');
     });
   });
 
@@ -140,7 +140,7 @@ describe('Error Engineering', () => {
 
     it('should follow naming convention', () => {
       for (const code of allCodes) {
-        expect(code).toMatch(/^CODICENSE_ERR_\d{3}$/);
+        expect(code).toMatch(/^GRANDLX_ERR_\d{3}$/);
       }
     });
 

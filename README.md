@@ -1,14 +1,13 @@
-# Codicense
+# Grandlx
 
-[![npm version](https://img.shields.io/npm/v/codicense.svg)](https://www.npmjs.com/package/codicense)
+[![npm version](https://img.shields.io/npm/v/grandlx.svg)](https://www.npmjs.com/package/grandlx)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
-[![CI Status](https://github.com/codicense/codicense/actions/workflows/ci.yml/badge.svg)](https://github.com/codicense/codicense/actions/workflows/ci.yml)
 
 An offline CLI that analyzes dependency license data and explains risk and impact. Runs locally and does not make network requests.
 
-## What Codicense Does
+## What Grandlx Does
 
-Codicense answers the core question: **Which single change removes the most license risk?**
+Grandlx answers the core question: **Which single change removes the most license risk?**
 
 It scans your dependency graph, detects license conflicts, traces how conflicts propagate through transitive dependencies, and ranks fixes by causality: the package that, if removed or replaced, eliminates the most risk.
 
@@ -33,27 +32,27 @@ It scans your dependency graph, detects license conflicts, traces how conflicts 
 ## Install
 
 ```bash
-npm install -g codicense
+npm install -g grandlx
 ```
 
 ## Quick Start
 
 ```bash
-codicense init          # Detect project intent and create config
-codicense scan          # Analyze dependencies
-codicense explain foo   # Show path, severity, obligations, fixes
-codicense fix foo --with alternative@1.0.0  # Apply a fix
+grandlx init          # Detect project intent and create config
+grandlx scan          # Analyze dependencies
+grandlx explain foo   # Show path, severity, obligations, fixes
+grandlx fix foo --with alternative@1.0.0  # Apply a fix
 ```
 
 ## Commands
 
-- `codicense init [--auto] [--strict]` - Set project intent; `--strict` disables heuristics
-- `codicense scan [--json|--format markdown|table|sbom|summary] [--diff] [--hotspots] [--confidence] [--hints]` - Scan dependencies
-- `codicense explain <package|conflict-id|license>` - Show conflict details, path, obligations
-- `codicense fix <package> --with <pkg@ver>` - Generate and apply fixes
-- `codicense obligations <license>` - Explain license obligations
-- `codicense badge` - Generate status badges
-- `codicense trend` - View local risk history
+- `grandlx init [--auto] [--strict]` - Set project intent; `--strict` disables heuristics
+- `grandlx scan [--json|--format markdown|table|sbom|summary] [--diff] [--hotspots] [--confidence] [--hints]` - Scan dependencies
+- `grandlx explain <package|conflict-id|license>` - Show conflict details, path, obligations
+- `grandlx fix <package> --with <pkg@ver>` - Generate and apply fixes
+- `grandlx obligations <license>` - Explain license obligations
+- `grandlx badge` - Generate status badges
+- `grandlx trend` - View local risk history
 
 ## Output Formats
 
@@ -75,7 +74,7 @@ codicense fix foo --with alternative@1.0.0  # Apply a fix
 
 - **Offline by default**: No telemetry, no cloud, no registration
 - **Deterministic analysis**: Findings (conflicts, severities, counts, risk score) are deterministic for a given lockfile and configuration
-- **Metadata**: Timestamps and IDs are non-deterministic by default; set CODICENSE_DETERMINISTIC=1 to make them reproducible
+- **Metadata**: Timestamps and IDs are non-deterministic by default; set GRANDLX_DETERMINISTIC=1 to make them reproducible
 - **Explainable scoring**: See why each license was detected and how it was classified
 
 ## Supported Ecosystem
@@ -84,7 +83,7 @@ codicense fix foo --with alternative@1.0.0  # Apply a fix
 
 ## Configuration
 
-Codicense stores project context in `.codicense/config.json`:
+Grandlx stores project context in `.grandlx/config.json`:
 
 ```json
 {
@@ -95,9 +94,9 @@ Codicense stores project context in `.codicense/config.json`:
 }
 ```
 
-Create or update with `codicense init`.
+Create or update with `grandlx init`.
 
-## What Codicense Is / Is Not
+## What Grandlx Is / Is Not
 
 Is:
 - An offline CLI for analyzing dependency license data from lockfiles

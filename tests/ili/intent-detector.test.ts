@@ -15,7 +15,7 @@ describe('IntentDetector', () => {
   let detector: IntentDetector;
 
   beforeEach(() => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codicense-test-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'GRANDLX-test-'));
     detector = new IntentDetector(tempDir);
   });
 

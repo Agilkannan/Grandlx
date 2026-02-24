@@ -190,7 +190,7 @@ export class GoParser {
         try {
           const apiUrl = `https://api.github.com/repos/${owner}/${repo}/license`;
           const data = await this.httpsGet(apiUrl, {
-            'User-Agent': 'Codicense-License-Scanner',
+            'User-Agent': 'Grandlx-License-Scanner',
             'Accept': 'application/vnd.github.v3+json',
           });
           

@@ -1,5 +1,5 @@
 /**
- * CODICENSE - Intent-Aware License Intelligence
+ * Grandlx - Intent-Aware License Intelligence
  * Main programmatic API entry point
  */
 
@@ -27,4 +27,4 @@ export { CausalImpactEngine, causalImpactEngine } from './engine/causal-impact-e
 export { LicenseFixEngine, licenseFixEngine } from './licensefix/index.js';
 
 // Error classes
-export { CodicenseError, ErrorCodes } from './errors';
+export { GrandlxError, ErrorCodes } from './errors';

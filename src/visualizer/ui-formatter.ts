@@ -1,6 +1,6 @@
 /**
  * Beautiful CLI UI Formatter
- * Provides color-coded, icon-enhanced output for CODICENSE
+ * Provides color-coded, icon-enhanced output for Grandlx
  */
 
 import chalk from 'chalk';
@@ -16,17 +16,17 @@ export class UIFormatter {
 
     switch (level) {
       case 'critical':
-        return chalk.red(`🔴 CRITICAL`);
+        return chalk.red('CRITICAL');
       case 'high':
-        return chalk.red(`🟠 HIGH`);
+        return chalk.red('HIGH');
       case 'medium':
-        return chalk.yellow(`🟡 MEDIUM`);
+        return chalk.yellow('MEDIUM');
       case 'low':
-        return chalk.blue(`🟢 LOW`);
+        return chalk.blue('LOW');
       case 'info':
-        return chalk.cyan(`ℹ️  INFO`);
+        return chalk.cyan('INFO');
       default:
-        return chalk.gray(`⚪ ${level.toUpperCase()}`);
+        return chalk.gray(level.toUpperCase());
     }
   }
 
@@ -35,11 +35,11 @@ export class UIFormatter {
    */
   static formatSummaryTable(conflicts: Array<{ name: string; count: number; severity: string }>): string {
     if (conflicts.length === 0) {
-      return chalk.green('✅ No license conflicts found!\n');
+      return chalk.green('No license conflicts found.\n');
     }
 
-    let output = chalk.bold('\n📋 License Conflicts Summary:\n');
-    output += chalk.dim('─'.repeat(60)) + '\n';
+    let output = chalk.bold('\nLicense Conflicts Summary:\n');
+    output += chalk.dim('-'.repeat(60)) + '\n';
 
     for (const conflict of conflicts) {
       const severityFormatted = this.formatSeverity(conflict.severity);
@@ -47,7 +47,7 @@ export class UIFormatter {
       output += `  ${severityFormatted}  ${chalk.bold(conflict.name)}  ${countStr}\n`;
     }
 
-    output += chalk.dim('─'.repeat(60)) + '\n';
+    output += chalk.dim('-'.repeat(60)) + '\n';
     return output;
   }
 
@@ -81,7 +81,7 @@ export class UIFormatter {
     const effortColor =
       fix.effort === 'low' ? chalk.green : fix.effort === 'medium' ? chalk.yellow : chalk.red;
     const effortIcon =
-      fix.effort === 'low' ? '✅' : fix.effort === 'medium' ? '⚠️ ' : '🔧';
+      fix.effort === 'low' ? 'OK' : fix.effort === 'medium' ? 'WARN' : 'FIX';
 
     let output = `   ${effortIcon} ${effortColor(`[${fix.effort.toUpperCase()} EFFORT]`)}  ${fix.description}\n`;
 
@@ -98,9 +98,9 @@ export class UIFormatter {
    * Format header with branding
    */
   static formatHeader(title: string, subtitle?: string): string {
-    const line = chalk.cyan('═'.repeat(60));
+    const line = chalk.cyan('='.repeat(60));
     let output = `\n${line}\n`;
-    output += chalk.bold.cyan(`  ⚖️  ${title}\n`);
+    output += chalk.bold.cyan(`  ${title}\n`);
     if (subtitle) {
       output += chalk.dim(`  ${subtitle}\n`);
     }
@@ -112,28 +112,28 @@ export class UIFormatter {
    * Format success message
    */
   static formatSuccess(message: string): string {
-    return chalk.green(`✅ ${message}`);
+    return chalk.green(`OK ${message}`);
   }
 
   /**
    * Format warning message
    */
   static formatWarning(message: string): string {
-    return chalk.yellow(`⚠️  ${message}`);
+    return chalk.yellow(`WARN ${message}`);
   }
 
   /**
    * Format error message
    */
   static formatError(message: string): string {
-    return chalk.red(`❌ ${message}`);
+    return chalk.red(`ERROR ${message}`);
   }
 
   /**
    * Format info message
    */
   static formatInfo(message: string): string {
-    return chalk.cyan(`ℹ️  ${message}`);
+    return chalk.cyan(`INFO ${message}`);
   }
 
   /**
@@ -141,7 +141,7 @@ export class UIFormatter {
    */
   static formatDependencyTree(name: string, version: string, depth: number, isLast: boolean = true): string {
     const indent = '  '.repeat(depth);
-    const prefix = isLast ? '└── ' : '├── ';
+    const prefix = isLast ? '\\-- ' : '|-- ';
     return `${indent}${chalk.cyan(prefix)}${chalk.bold(name)}@${chalk.yellow(version)}\n`;
   }
 

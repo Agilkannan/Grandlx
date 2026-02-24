@@ -14,7 +14,7 @@ describe('PatchGenerator', () => {
   let tempDir: string;
 
   beforeEach(() => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codicense-test-'));
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'GRANDLX-test-'));
   });
 
   afterEach(() => {
@@ -138,8 +138,8 @@ describe('PatchGenerator', () => {
 
     it('should include API changes when provided', () => {
       const apiChanges = [
-        'Import renamed: OldClass → NewClass',
-        'Method signature changed: doSomething(x) → doSomething(x, y)',
+        'Import renamed: OldClass -> NewClass',
+        'Method signature changed: doSomething(x) -> doSomething(x, y)',
       ];
 
       const guide = PatchGenerator.generateMigrationGuide(

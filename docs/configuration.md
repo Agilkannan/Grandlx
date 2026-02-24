@@ -1,6 +1,6 @@
 # Configuration
 
-Codicense stores project context in `.codicense/config.json`.
+Grandlx stores project context in `.grandlx/config.json`.
 
 ## Format
 
@@ -23,9 +23,11 @@ Codicense stores project context in `.codicense/config.json`.
 ## Creating Configuration
 
 ```bash
-codicense init          # Interactive mode
-codicense init --auto   # Auto-detect
+grandlx init          # Interactive mode
+grandlx init --auto   # Auto-detect
 ```
 
 The auto-detect will inspect your `LICENSE` file and infer sensible defaults.
+
+
 

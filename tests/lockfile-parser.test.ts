@@ -8,7 +8,7 @@ describe('Lockfile Parser', () => {
   let testDir: string;
 
   beforeEach(() => {
-    testDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codicense-test-'));
+    testDir = fs.mkdtempSync(path.join(os.tmpdir(), 'GRANDLX-test-'));
   });
 
   afterEach(() => {

@@ -36,7 +36,7 @@ export interface TrendAnalysis {
   summary: string;
 }
 
-const HISTORY_DIR = '.codicense';
+const HISTORY_DIR = '.grandlx';
 const HISTORY_FILE = 'history.json';
 const MAX_HISTORY_ENTRIES = 100;
 
@@ -190,7 +190,7 @@ export class ScanHistory {
     if (direction === 'improving') {
       summary = `Risk score improving! Down ${Math.abs(riskTrend)} points over last ${recent.length} scans.`;
     } else if (direction === 'worsening') {
-      summary = `⚠️ Risk score increasing. Up ${riskTrend} points. Review recent dependency changes.`;
+      summary = `Warning: Risk score increasing. Up ${riskTrend} points. Review recent dependency changes.`;
     } else {
       summary = `Risk score stable at ~${Math.round(avgRisk)}. ${avgConflicts > 0 ? `${Math.round(avgConflicts)} average conflicts.` : 'No conflicts.'}`;
     }
@@ -214,8 +214,8 @@ export class ScanHistory {
   static formatTrends(trends: TrendAnalysis): string {
     const lines: string[] = [];
     
-    const icon = trends.direction === 'improving' ? '📉' :
-                 trends.direction === 'worsening' ? '📈' : '➡️';
+    const icon = trends.direction === 'improving' ? '[DOWN]' :
+                 trends.direction === 'worsening' ? '[UP]' : '[STABLE]';
     
     lines.push(`${icon} Risk Trend: ${trends.direction.toUpperCase()}`);
     lines.push('');
@@ -223,7 +223,7 @@ export class ScanHistory {
     lines.push('');
     
     if (trends.recentScans > 0) {
-      lines.push(`📊 Statistics (last ${trends.recentScans} scans):`);
+      lines.push(`Statistics (last ${trends.recentScans} scans):`);
       lines.push(`   Average Risk Score: ${trends.averageRiskScore}`);
       lines.push(`   Best Score: ${trends.bestScore}`);
       lines.push(`   Worst Score: ${trends.worstScore}`);
@@ -250,13 +250,13 @@ export class ScanHistory {
     }
     
     const lines: string[] = [];
-    lines.push('📜 Scan History');
+    lines.push('Scan History');
     lines.push('');
     
     for (const entry of entries.slice(0, 10)) {
       const date = new Date(entry.timestamp).toLocaleString();
-      const riskIcon = entry.riskScore > 50 ? '🔴' :
-                       entry.riskScore > 20 ? '🟡' : '🟢';
+      const riskIcon = entry.riskScore > 50 ? '[HIGH]' :
+                       entry.riskScore > 20 ? '[MED]' : '[LOW]';
       
       let line = `${riskIcon} ${date} - Risk: ${entry.riskScore}`;
       if (entry.conflictCount > 0) {

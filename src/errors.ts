@@ -1,57 +1,57 @@
 /**
- * CODICENSE Error Engineering System
+ * Grandlx Error Engineering System
  * Centralized, human-friendly, actionable errors with codes
  */
 
 import chalk from 'chalk';
 
 /**
- * Error codes for all CODICENSE errors
+ * Error codes for all Grandlx errors
  */
 export const ErrorCodes = {
   // Lockfile errors (100-199)
-  LOCKFILE_NOT_FOUND: 'CODICENSE_ERR_100',
-  LOCKFILE_PARSE_FAILED: 'CODICENSE_ERR_101',
-  LOCKFILE_INVALID_FORMAT: 'CODICENSE_ERR_102',
-  LOCKFILE_UNSUPPORTED_VERSION: 'CODICENSE_ERR_103',
-  LOCKFILE_EMPTY: 'CODICENSE_ERR_104',
-  LOCKFILE_MALFORMED_JSON: 'CODICENSE_ERR_105',
-  LOCKFILE_MISSING_PACKAGES: 'CODICENSE_ERR_106',
+  LOCKFILE_NOT_FOUND: 'GRANDLX_ERR_100',
+  LOCKFILE_PARSE_FAILED: 'GRANDLX_ERR_101',
+  LOCKFILE_INVALID_FORMAT: 'GRANDLX_ERR_102',
+  LOCKFILE_UNSUPPORTED_VERSION: 'GRANDLX_ERR_103',
+  LOCKFILE_EMPTY: 'GRANDLX_ERR_104',
+  LOCKFILE_MALFORMED_JSON: 'GRANDLX_ERR_105',
+  LOCKFILE_MISSING_PACKAGES: 'GRANDLX_ERR_106',
 
   // Config errors (200-299)
-  CONFIG_NOT_FOUND: 'CODICENSE_ERR_200',
-  CONFIG_PARSE_FAILED: 'CODICENSE_ERR_201',
-  CONFIG_INVALID_LICENSE: 'CODICENSE_ERR_202',
-  CONFIG_INVALID_DISTRIBUTION: 'CODICENSE_ERR_203',
-  CONFIG_INVALID_LINKING: 'CODICENSE_ERR_204',
-  CONFIG_MISSING_REQUIRED: 'CODICENSE_ERR_205',
+  CONFIG_NOT_FOUND: 'GRANDLX_ERR_200',
+  CONFIG_PARSE_FAILED: 'GRANDLX_ERR_201',
+  CONFIG_INVALID_LICENSE: 'GRANDLX_ERR_202',
+  CONFIG_INVALID_DISTRIBUTION: 'GRANDLX_ERR_203',
+  CONFIG_INVALID_LINKING: 'GRANDLX_ERR_204',
+  CONFIG_MISSING_REQUIRED: 'GRANDLX_ERR_205',
 
   // License errors (300-399)
-  LICENSE_UNKNOWN: 'CODICENSE_ERR_300',
-  LICENSE_NOT_IN_SPDX: 'CODICENSE_ERR_301',
-  LICENSE_DUAL_AMBIGUOUS: 'CODICENSE_ERR_302',
-  LICENSE_EXPRESSION_INVALID: 'CODICENSE_ERR_303',
+  LICENSE_UNKNOWN: 'GRANDLX_ERR_300',
+  LICENSE_NOT_IN_SPDX: 'GRANDLX_ERR_301',
+  LICENSE_DUAL_AMBIGUOUS: 'GRANDLX_ERR_302',
+  LICENSE_EXPRESSION_INVALID: 'GRANDLX_ERR_303',
 
   // Scan errors (400-499)
-  SCAN_NO_DEPENDENCIES: 'CODICENSE_ERR_400',
-  SCAN_CIRCULAR_DEPENDENCY: 'CODICENSE_ERR_401',
-  SCAN_DEPTH_EXCEEDED: 'CODICENSE_ERR_402',
-  SCAN_TIMEOUT: 'CODICENSE_ERR_403',
+  SCAN_NO_DEPENDENCIES: 'GRANDLX_ERR_400',
+  SCAN_CIRCULAR_DEPENDENCY: 'GRANDLX_ERR_401',
+  SCAN_DEPTH_EXCEEDED: 'GRANDLX_ERR_402',
+  SCAN_TIMEOUT: 'GRANDLX_ERR_403',
 
   // Fix errors (500-599)
-  FIX_NO_ALTERNATIVES: 'CODICENSE_ERR_500',
-  FIX_PR_GENERATION_FAILED: 'CODICENSE_ERR_501',
-  FIX_GITHUB_AUTH_MISSING: 'CODICENSE_ERR_502',
-  FIX_INCOMPATIBLE_RANGE: 'CODICENSE_ERR_503',
+  FIX_NO_ALTERNATIVES: 'GRANDLX_ERR_500',
+  FIX_PR_GENERATION_FAILED: 'GRANDLX_ERR_501',
+  FIX_GITHUB_AUTH_MISSING: 'GRANDLX_ERR_502',
+  FIX_INCOMPATIBLE_RANGE: 'GRANDLX_ERR_503',
 
   // Compatibility errors (600-699)
-  COMPAT_RULE_NOT_FOUND: 'CODICENSE_ERR_600',
-  COMPAT_CONFLICT_DETECTED: 'CODICENSE_ERR_601',
-  COMPAT_STRICT_MODE_VIOLATION: 'CODICENSE_ERR_602',
+  COMPAT_RULE_NOT_FOUND: 'GRANDLX_ERR_600',
+  COMPAT_CONFLICT_DETECTED: 'GRANDLX_ERR_601',
+  COMPAT_STRICT_MODE_VIOLATION: 'GRANDLX_ERR_602',
 
   // General errors (900-999)
-  INTERNAL_ERROR: 'CODICENSE_ERR_900',
-  UNKNOWN_ERROR: 'CODICENSE_ERR_999',
+  INTERNAL_ERROR: 'GRANDLX_ERR_900',
+  UNKNOWN_ERROR: 'GRANDLX_ERR_999',
 } as const;
 
 export type ErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes];
@@ -69,8 +69,8 @@ interface ErrorMetadata {
 const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
   [ErrorCodes.LOCKFILE_NOT_FOUND]: {
     message: 'No lockfile found in the project',
-    recommendation: 'Run "npm install" or "yarn install" to generate a lockfile, then run CODICENSE again.',
-    docLink: 'https://codicense.dev/docs/lockfiles',
+    recommendation: 'Run "npm install" or "yarn install" to generate a lockfile, then run Grandlx again.',
+    docLink: 'https://github.com/Agilkannan/Grandlx/blob/main/docs/language-support.md',
   },
   [ErrorCodes.LOCKFILE_PARSE_FAILED]: {
     message: 'Failed to parse the lockfile',
@@ -78,7 +78,7 @@ const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
   },
   [ErrorCodes.LOCKFILE_INVALID_FORMAT]: {
     message: 'Lockfile format is not recognized',
-    recommendation: 'CODICENSE supports npm (package-lock.json) and Yarn Classic (yarn.lock). pnpm support coming soon.',
+    recommendation: 'Grandlx supports npm (package-lock.json) and Yarn Classic (yarn.lock). pnpm support coming soon.',
   },
   [ErrorCodes.LOCKFILE_UNSUPPORTED_VERSION]: {
     message: 'Lockfile version is not supported',
@@ -97,12 +97,12 @@ const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
     recommendation: 'Lockfile may be incomplete. Delete and regenerate with "npm install".',
   },
   [ErrorCodes.CONFIG_NOT_FOUND]: {
-    message: 'No CODICENSE configuration found',
-    recommendation: 'Run "codicense init" to create a codicense.config.json file with your project settings.',
+    message: 'No Grandlx configuration found',
+    recommendation: 'Run "grandlx init" to create a .grandlx/config.json file with your project settings.',
   },
   [ErrorCodes.CONFIG_PARSE_FAILED]: {
-    message: 'Failed to parse CODICENSE configuration',
-    recommendation: 'Check codicense.config.json for JSON syntax errors. Use a JSON validator.',
+    message: 'Failed to parse Grandlx configuration',
+    recommendation: 'Check .grandlx/config.json for JSON syntax errors. Use a JSON validator.',
   },
   [ErrorCodes.CONFIG_INVALID_LICENSE]: {
     message: 'Invalid project license specified in config',
@@ -118,7 +118,7 @@ const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
   },
   [ErrorCodes.CONFIG_MISSING_REQUIRED]: {
     message: 'Required configuration field is missing',
-    recommendation: 'Ensure projectLicense, distributionModel, and linkingModel are set in codicense.config.json.',
+    recommendation: 'Ensure projectLicense, distributionModel, and linkingModel are set in .grandlx/config.json.',
   },
   [ErrorCodes.LICENSE_UNKNOWN]: {
     message: 'Dependency has an unknown or missing license',
@@ -170,11 +170,11 @@ const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
   },
   [ErrorCodes.COMPAT_RULE_NOT_FOUND]: {
     message: 'No compatibility rule found for this license combination',
-    recommendation: 'CODICENSE used heuristics. For certainty, add an explicit rule or enable strict mode.',
+    recommendation: 'Grandlx used heuristics. For certainty, add an explicit rule or enable strict mode.',
   },
   [ErrorCodes.COMPAT_CONFLICT_DETECTED]: {
     message: 'License conflict detected',
-    recommendation: 'Run "codicense fix" for automated resolution suggestions.',
+    recommendation: 'Run "grandlx fix" for automated resolution suggestions.',
   },
   [ErrorCodes.COMPAT_STRICT_MODE_VIOLATION]: {
     message: 'Strict mode violation: heuristic rule used',
@@ -182,7 +182,7 @@ const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
   },
   [ErrorCodes.INTERNAL_ERROR]: {
     message: 'An internal error occurred',
-    recommendation: 'This is a bug in CODICENSE. Please report it at https://github.com/codicense/codicense/issues',
+    recommendation: 'This is a bug in Grandlx. Please report it at https://github.com/Agilkannan/Grandlx/issues',
   },
   [ErrorCodes.UNKNOWN_ERROR]: {
     message: 'An unknown error occurred',
@@ -191,9 +191,9 @@ const errorMetadata: Record<ErrorCode, Omit<ErrorMetadata, 'code'>> = {
 };
 
 /**
- * CODICENSE Error class with enhanced metadata
+ * Grandlx Error class with enhanced metadata
  */
-export class CodicenseError extends Error {
+export class GrandlxError extends Error {
   public readonly code: ErrorCode;
   public readonly recommendation: string;
   public readonly docLink?: string;
@@ -215,7 +215,7 @@ export class CodicenseError extends Error {
     const message = customMessage || meta.message;
 
     super(message);
-    this.name = 'CodicenseError';
+    this.name = 'GrandlxError';
     this.code = code;
     this.recommendation = meta.recommendation;
     this.docLink = meta.docLink;
@@ -228,7 +228,7 @@ export class CodicenseError extends Error {
     }
 
     // Maintains proper stack trace for where error was thrown
-    Error.captureStackTrace?.(this, CodicenseError);
+    Error.captureStackTrace?.(this, GrandlxError);
   }
 
   /**
@@ -240,12 +240,12 @@ export class CodicenseError extends Error {
     const lines: string[] = [];
 
     // Error header
-    const errorIcon = color ? chalk.red('✖') : '✖';
+    const errorIcon = color ? chalk.red('ERROR') : 'ERROR';
     const codeStr = color ? chalk.dim(`[${this.code}]`) : `[${this.code}]`;
     lines.push(`${errorIcon} ${codeStr} ${this.message}`);
 
     // Recommendation
-    const tryIcon = color ? chalk.yellow('→') : '→';
+    const tryIcon = color ? chalk.yellow('>') : '>';
     const tryLabel = color ? chalk.yellow('Try:') : 'Try:';
     lines.push(`  ${tryIcon} ${tryLabel} ${this.recommendation}`);
 
@@ -309,7 +309,7 @@ export class ErrorFormatter {
    * Format any error for console output
    */
   format(error: unknown): string {
-    if (error instanceof CodicenseError) {
+    if (error instanceof GrandlxError) {
       return error.format({ color: this.colorEnabled, verbose: this.verboseEnabled });
     }
 
@@ -322,12 +322,12 @@ export class ErrorFormatter {
 
   private formatGenericError(error: Error): string {
     const lines: string[] = [];
-    const errorIcon = this.colorEnabled ? chalk.red('✖') : '✖';
+    const errorIcon = this.colorEnabled ? chalk.red('ERROR') : 'ERROR';
     const codeStr = this.colorEnabled ? chalk.dim(`[${ErrorCodes.INTERNAL_ERROR}]`) : `[${ErrorCodes.INTERNAL_ERROR}]`;
 
     lines.push(`${errorIcon} ${codeStr} ${error.message}`);
 
-    const tryIcon = this.colorEnabled ? chalk.yellow('→') : '→';
+    const tryIcon = this.colorEnabled ? chalk.yellow('>') : '>';
     const tryLabel = this.colorEnabled ? chalk.yellow('Try:') : 'Try:';
     lines.push(`  ${tryIcon} ${tryLabel} ${errorMetadata[ErrorCodes.INTERNAL_ERROR].recommendation}`);
 
@@ -341,7 +341,7 @@ export class ErrorFormatter {
   }
 
   private formatUnknown(error: unknown): string {
-    const errorIcon = this.colorEnabled ? chalk.red('✖') : '✖';
+    const errorIcon = this.colorEnabled ? chalk.red('ERROR') : 'ERROR';
     const codeStr = this.colorEnabled ? chalk.dim(`[${ErrorCodes.UNKNOWN_ERROR}]`) : `[${ErrorCodes.UNKNOWN_ERROR}]`;
 
     return `${errorIcon} ${codeStr} ${String(error)}`;
@@ -357,7 +357,7 @@ export class ErrorFormatter {
 }
 
 /**
- * Create a CODICENSE error with proper typing
+ * Create a Grandlx error with proper typing
  */
 export function createError(
   code: ErrorCode,
@@ -368,8 +368,8 @@ export function createError(
     spdxRef?: string;
     cause?: Error;
   }
-): CodicenseError {
-  return new CodicenseError(code, customMessage, options);
+): GrandlxError {
+  return new GrandlxError(code, customMessage, options);
 }
 
 /**

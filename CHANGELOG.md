@@ -1,5 +1,5 @@
 # Changelog
 
-## 1.0.0 - 2025-12-23
+## 1.0.0 - 2026-02-24
 
-Initial public release of Codicense (v1.0.0).
+Initial public release of Grandlx (v1.0.0).
